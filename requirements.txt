@@ -1,0 +1,15 @@
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+python-multipart>=0.0.9
+pydantic-settings>=2.5,<3
+# 2026.11.23 fixes YouTube player errors including addOnDisposeCallback (#18123).
+# default includes matching EJS components; curl-cffi supports browser impersonation.
+yt-dlp[default,curl-cffi]>=2026.11.23
+packaging>=23
+faster-whisper>=1.1,<2
+# faster-whisper 1.2.1 uses av.open(metadata_errors=...), removed in PyAV 19.
+av>=18.1.1,<19
+# Apple Silicon 使用 MLX/Metal；Linux、Windows 和 Intel Mac 会自动跳过。
+mlx-whisper>=0.4.3,<1; sys_platform == "darwin" and platform_machine == "arm64"
+imageio-ffmpeg>=0.5,<1
+webvtt-py>=0.5,<1

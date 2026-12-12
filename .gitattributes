@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.bat -text
+*.cmd -text
+*.cmd.in text eol=lf
+*.ps1 text eol=lf
+frontend/dist/** linguist-generated=true
