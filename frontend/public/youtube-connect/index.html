@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>连接 Chrome 会员账号 · StockScribe</title><link rel="stylesheet" href="/youtube-connect/style.css"></head>
+<body><main><a href="/">← 返回字幕工作台</a><p class="eyebrow">STOCKSCRIBE · YOUTUBE</p>
+<h1>连接你的 Chrome 会员账号</h1><p>请在已登录频道会员账号的 <strong>Chrome</strong> 中打开本页。连接后，字幕工具可使用该账号已有的观看权限。</p>
+<section><h2>首次使用：加载本地连接扩展</h2><ol>
+<li>在 Chrome 地址栏输入 <code>chrome://extensions</code>，开启右上角“开发者模式”。</li>
+<li>点击“加载已解压的扩展程序”，选择下面这个文件夹：<pre id="directory">正在读取路径…</pre><button id="copy" type="button">复制文件夹路径</button></li>
+<li>回到本页，刷新一次。以后不需要重新安装。</li></ol></section>
+<section><h2>连接当前 Chrome 账号</h2><p>先在 YouTube 确认这条会员视频可以正常播放，再点击连接。</p>
+<p id="extension" role="status">正在检测连接扩展…</p><button id="connect" type="button" disabled>连接 Chrome 会员账号</button>
+<button id="disconnect" type="button" class="secondary" hidden>断开并删除本机会话</button>
+<p><label><input id="autosync" type="checkbox"> 批量处理期间，每分钟同步 Chrome 的 YouTube 会话</label></p>
+<p id="sync-status" class="note" role="status">默认关闭。开启后请保持 Chrome 和本连接页打开；关闭本页或取消勾选即停止同步。不自动恢复暂停的批次。</p>
+<p id="status" role="status" aria-live="polite"></p>
+<a id="retry" href="/" hidden>回到字幕工具，重新提交会员视频 →</a></section>
+<p class="note">扩展在点击连接时，或本页自动同步开启期间，读取 YouTube 会话并发送给本机 StockScribe。会话用 Windows 用户密钥加密保存于本机 AppData，不放在项目的 OneDrive 文件夹。同步不会让已经退出登录的 Chrome 重新登录，也不能保证 YouTube 会话永久有效。密码与验证码只在 Google / YouTube 页面输入。</p>
+<p class="note">账号切换或会话失效时，再点一次连接。断开会删除 StockScribe 保存的会话，不会退出 Chrome 的 YouTube 登录。</p>
+</main><script src="/youtube-connect/connect.js?v=sync1"></script></body></html>
