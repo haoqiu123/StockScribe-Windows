@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "StockScribe YouTube 连接",
+  "version": "1.0.0",
+  "description": "仅在你点击连接或主动开启定时同步后，把当前 Chrome 用户的 YouTube 会话交给本机 StockScribe，用于你有权限观看的会员视频。",
+  "permissions": ["cookies"],
+  "host_permissions": ["https://*.youtube.com/*", "http://127.0.0.1/*"],
+  "background": {"service_worker": "background.js"},
+  "content_scripts": [{
+    "matches": ["http://127.0.0.1/*"],
+    "include_globs": ["http://127.0.0.1:8000/youtube-connect/*"],
+    "js": ["content.js"]
+  }],
+  "action": {"default_title": "连接 YouTube 会员账号", "default_popup": "popup.html"}
+}
