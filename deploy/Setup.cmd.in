@@ -1,0 +1,39 @@
+@echo off
+setlocal EnableExtensions DisableDelayedExpansion
+title StockScribe - Windows GPU Installer
+if not defined LOCALAPPDATA goto failed
+set "APP_ROOT=%LOCALAPPDATA%\StockScribe-Windows"
+set "ASSET=StockScribe-Windows-@VERSION@.zip"
+set "EXPECTED=@SHA256@"
+set "SOURCE=https://github.com/haoqiu123/StockScribe-Windows/releases/download/@VERSION@/%ASSET%"
+set "DOWNLOAD=%TEMP%\stocks-%RANDOM%-%RANDOM%.zip"
+echo StockScribe @VERSION@ for Windows x64 with NVIDIA CUDA
+echo Install directory: "%APP_ROOT%"
+if exist "%APP_ROOT%" goto existing
+echo Downloading the official release archive...
+curl.exe --fail --location --proto "=https" --proto-redir "=https" --retry 3 --output "%DOWNLOAD%" "%SOURCE%"
+if errorlevel 1 goto failed
+echo Verifying SHA-256 and extracting...
+powershell.exe -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop'; $hash=[BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([IO.File]::ReadAllBytes($env:DOWNLOAD))).Replace('-',''); if ($hash -ne $env:EXPECTED) { throw 'Release checksum mismatch' }; if ([IO.Directory]::Exists($env:APP_ROOT)) { throw 'Destination exists' }; [Reflection.Assembly]::LoadWithPartialName('System.IO.Compression.FileSystem') | Out-Null; [IO.Compression.ZipFile]::ExtractToDirectory($env:DOWNLOAD,$env:LOCALAPPDATA); [IO.File]::Delete($env:DOWNLOAD)"
+if errorlevel 1 goto failed
+
+:existing
+if not exist "%APP_ROOT%\.release-@VERSION@" (
+    echo A different version or folder already exists. Nothing will be overwritten.
+    echo Download the ZIP separately and choose a new folder.
+    goto failed
+)
+if not exist "%APP_ROOT%\1-Install-GPU.bat" goto failed
+cd /d "%APP_ROOT%"
+if errorlevel 1 goto failed
+if /i "%~1"=="--check-only" (
+    call "1-Install-GPU.bat" --check-only
+) else (
+    call "1-Install-GPU.bat"
+)
+exit /b %errorlevel%
+
+:failed
+echo Setup could not finish. Check the network or use the ZIP on the Releases page.
+if /i not "%~1"=="--check-only" pause
+exit /b 1
